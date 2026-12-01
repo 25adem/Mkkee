@@ -22,6 +22,12 @@ jobs:
         with:
           gradle-version: 8.10.2
 
+      - name: Zip dosyasini ac
+        run: |
+          mkdir -p proje
+          unzip -o -q "Ticarion-Control-Android-Project.zip" -d proje || true
+          find . -maxdepth 2 -name "*.zip" -not -path "./.git/*" -exec unzip -o -q {} -d proje \; || true
+
       - name: Proje klasorunu bul
         id: find
         run: |
